@@ -6,9 +6,9 @@ __pycache__/
 venv/
 *.keras
 *.h5
-*.npz
 data/*
 !data/README.md
+!data/split.npz
 results/*
 !results/paper/
 results/figures/

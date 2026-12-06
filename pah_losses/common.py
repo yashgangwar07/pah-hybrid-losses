@@ -579,15 +579,18 @@ def ensemble_predict(models, X, batch_size=256):
 
 
 def load_baseline_models(models_dir, loss):
-    """Loads the 3-seed `{loss}_Baseline_{freq}_seedN.keras` (or `_base_`) models."""
+    """Loads the 3-seed baseline models, named `{loss}_Baseline_{freq}_seedN.keras`,
+    `{loss}_base_{freq}_seedN.keras` or, as in the evaluation folder, `{loss}_{freq}_seedN.keras`."""
     low_models, high_models = [], []
     for seed in range(3):
-        for pat in (f"{loss}_Baseline_low_seed{seed}.keras", f"{loss}_base_low_seed{seed}.keras"):
+        for pat in (f"{loss}_Baseline_low_seed{seed}.keras", f"{loss}_base_low_seed{seed}.keras",
+                    f"{loss}_low_seed{seed}.keras"):
             path = os.path.join(models_dir, pat)
             if os.path.exists(path):
                 low_models.append(load_model_for_inference(path))
                 break
-        for pat in (f"{loss}_Baseline_high_seed{seed}.keras", f"{loss}_base_high_seed{seed}.keras"):
+        for pat in (f"{loss}_Baseline_high_seed{seed}.keras", f"{loss}_base_high_seed{seed}.keras",
+                    f"{loss}_high_seed{seed}.keras"):
             path = os.path.join(models_dir, pat)
             if os.path.exists(path):
                 high_models.append(load_model_for_inference(path))

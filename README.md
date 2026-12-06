@@ -27,7 +27,7 @@ and a fixed 0.5 for `JSD_EMD` and `Cosine_Smoothness`.
 pah_losses/        training, evaluation and analysis scripts; common.py holds every shared definition
 paper_figures/     scripts that draw Figs 1-4 of the paper
 results/paper/     the result tables behind the paper's figures and statistics
-data/              place split.npz here (see data/README.md)
+data/              split.npz, the training, validation and test data (see data/README.md)
 ```
 
 ## Installation
@@ -46,24 +46,24 @@ needs RDKit (`pip install rdkit`) only when it is given a structure table.
 
 ## Data and trained models
 
-The data split and every trained model are archived on Zenodo:
+The data split is in this repository as `data/split.npz`. The trained models are archived on
+Zenodo:
 
-- Split and models: DOI to be added
+- Evaluated models: DOI to be added
 - This code: DOI to be added (created automatically for each GitHub release)
 
-Unpack the archive so that the repository looks like this:
+The Zenodo record holds the 78 evaluated models: three seeds for each of the thirteen losses and
+both halves of the spectrum, at the adopted alpha. Unpack it as
 
 ```
-data/split.npz
-models/sweep/          {loss}_a<alpha>_{freq}_seed{N}.keras   every alpha-sweep run
-models/best_seed/      {loss}_{freq}_seed{N}.keras            the three models per loss that are evaluated, at the adopted alpha
-models/baselines/      {loss}_Baseline_{freq}_seed{N}.keras   EMD and JSD baselines used by the window sweeps
+models/best_seed/      {loss}_{freq}_seed{N}.keras
 ```
 
-`freq` is `low` or `high`; alpha is written with `p` for the decimal point, e.g.
-`EMD_SAM_a0p7_low_seed0.keras`. The files in `models/best_seed/` are copies of the adopted
-configurations with the alpha tag and the `_Baseline` suffix dropped, e.g. `EMD_SAM_low_seed0.keras`
-and `JSD_low_seed0.keras`.
+where `freq` is `low` or `high`, e.g. `EMD_SAM_low_seed0.keras` or `JSD_high_seed2.keras`. The
+models of the alpha sweep are not archived; the whole-region metrics of every sweep run are in
+`results/paper/all_seed_results.csv` and `results/paper/ensemble_results.csv`, from which the alpha
+selection and the matched-control tests are computed. The sweep models are available from the
+author on request.
 
 ## Reproducing the paper
 
@@ -81,31 +81,31 @@ Everything else needs the split and the models:
 | Step | Script | Output |
 |---|---|---|
 | Dataset composition | `inspect_split.py` | charge, PANH, carbon-count and empty-band breakdowns |
-| Alpha sweep | `sweep_alpha.py` | sweep models and the alpha chosen for each hybrid |
+| Alpha sweep (trains the sweep models) | `sweep_alpha.py` | sweep models and the alpha chosen for each hybrid |
 | Training at a chosen alpha | `train.py` | `{loss}_a<alpha>_{freq}_seed{N}.keras` |
-| Whole-region metrics | `evaluate.py` | per-seed and ensemble metrics |
+| Whole-region metrics of sweep models | `evaluate.py` | per-seed and ensemble metrics |
 | UIB, band and detection metrics | `evaluate_metrics.py` | UIB-window error, per-band error, F1, hit/miss counts |
 | Hydrogen-free check | `zero_high_check.py` | detection and high-region metrics with and without hydrogen-free species |
 | Window and tolerance sweeps | `halfwidth_sweep.py`, `tolerance_sweep.py` | Appendix C |
 | Charge-resolved analysis | `charge_analysis.py`, `charge_breakdown.py` | detection and band ratios per charge state |
 | Gradient share of each term | `loss_component_scale.py` | Appendix D |
-| Alpha re-selection on validation data | `select_alpha_on_validation.py` | alpha chosen on validation vs test |
+| Alpha re-selection on validation data (needs sweep models) | `select_alpha_on_validation.py` | alpha chosen on validation vs test |
 | Example spectra | `spectra_figure.py` | figure and per-spectrum table |
 
 ```
 python pah_losses/inspect_split.py          --split-npz data/split.npz --output-dir results/reports
-python pah_losses/evaluate.py               --split-npz data/split.npz --models-dir models/sweep     --output-dir results/reports
 python pah_losses/evaluate_metrics.py       --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
 python pah_losses/zero_high_check.py        --split-npz data/split.npz --models-dir models/best_seed --output-dir results/zero_high_check
-python pah_losses/halfwidth_sweep.py        --split-npz data/split.npz --models-dir models/baselines --output-dir results/reports
-python pah_losses/tolerance_sweep.py        --split-npz data/split.npz --models-dir models/baselines --output-dir results/reports
+python pah_losses/halfwidth_sweep.py        --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
+python pah_losses/tolerance_sweep.py        --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
 python pah_losses/charge_breakdown.py       --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
 python pah_losses/loss_component_scale.py   --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
-python pah_losses/select_alpha_on_validation.py --split-npz data/split.npz --models-dir models/sweep --output-dir results/reports
 python pah_losses/spectra_figure.py         --split-npz data/split.npz --models-dir models/best_seed --output-dir results/figures
 ```
 
-Every script prints its options with `--help`. Training from scratch:
+`sweep_alpha.py`, `evaluate.py` and `select_alpha_on_validation.py` work on the sweep models, which you
+can retrain with the commands below. Every script prints its options with `--help`. Training from
+scratch:
 
 ```
 python pah_losses/train.py --loss EMD_SAM --alpha 0.7 --seeds 0 1 2 --split-npz data/split.npz --models-dir models/sweep
