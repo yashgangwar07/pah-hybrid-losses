@@ -6,7 +6,7 @@ Tracks local EMD, peak-matching F1, and the 4-way NaN-reason breakdown
 (no_true_no_pred / true_only / pred_only / both) at each half-width step,
 in a single pass over the models -- no separate NaN-breakdown script needed.
 
-Saves one CSV; figures are displayed only, never saved.
+Saves one CSV and the figures (PNG) to --output-dir.
 
 Peak detection can be switched to the normalization used by evaluate_metrics.py
 with --detection-normalization two_half_total, and the prominence ratio set
@@ -14,7 +14,7 @@ with --prominence-ratio; the defaults reproduce the original sweep.
 
 Usage
 -----
-python halfwidth_sweep.py --split-npz data/split.npz --models-dir results/hyperparameter_sweep/models --output-dir results/reports
+python halfwidth_sweep.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
 """
 import argparse
 import os
@@ -129,7 +129,7 @@ def main():
         orig_hw = UIB_WINDOWS[band]['half_width']
         for loss in losses_present:
             sub = df[(df['Band'] == band) & (df['Loss'] == loss)]
-            ax.plot(sub['HalfWidth_cm'], sub['EMD'], 'o-', label=loss, color=COLORS[loss], linewidth=1.8, markersize=5)
+            ax.plot(sub['HalfWidth_cm'], sub['EMD'], 'o-', label=loss, color=COLORS.get(loss), linewidth=1.8, markersize=5)
         ax.axvline(orig_hw, color='k', linestyle='--', alpha=0.6, linewidth=1.5, label='Original HW')
         ax.set_xlabel('Half-Width (cm$^{-1}$)')
         ax.set_ylabel('EMD (local)')
@@ -139,14 +139,15 @@ def main():
         ax.set_xlim(0, 210)
     plt.suptitle('Half-Width Sweep: EMD vs Half-Width', fontweight='bold')
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(args.output_dir, f'halfwidth_sweep_EMD{suffix}.png'), dpi=200)
+    plt.close()
 
     fig, axes = plt.subplots(2, 3, figsize=(14, 9))
     for ax, band in zip(axes.flatten(), bands):
         orig_hw = UIB_WINDOWS[band]['half_width']
         for loss in losses_present:
             sub = df[(df['Band'] == band) & (df['Loss'] == loss)]
-            ax.plot(sub['HalfWidth_cm'], sub['F1'], 'o-', label=loss, color=COLORS[loss], linewidth=1.8, markersize=5)
+            ax.plot(sub['HalfWidth_cm'], sub['F1'], 'o-', label=loss, color=COLORS.get(loss), linewidth=1.8, markersize=5)
         ax.axvline(orig_hw, color='k', linestyle='--', alpha=0.6, linewidth=1.5, label='Original HW')
         ax.set_xlabel('Half-Width (cm$^{-1}$)')
         ax.set_ylabel('F1 Score')
@@ -157,7 +158,8 @@ def main():
         ax.set_xlim(0, 210)
     plt.suptitle('Half-Width Sweep: F1 vs Half-Width', fontweight='bold')
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(args.output_dir, f'halfwidth_sweep_F1{suffix}.png'), dpi=200)
+    plt.close()
 
     fig, axes = plt.subplots(2, 3, figsize=(14, 9))
     for ax, band in zip(axes.flatten(), bands):
@@ -180,7 +182,8 @@ def main():
         ax.set_ylim(0, 100)
     plt.suptitle('NaN Breakdown at Original Half-Width', fontweight='bold')
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(args.output_dir, f'halfwidth_peak_categories{suffix}.png'), dpi=200)
+    plt.close()
 
     if 'JSD' in losses_present:
         fig, axes = plt.subplots(2, 3, figsize=(14, 9))
@@ -199,7 +202,8 @@ def main():
             ax.set_ylim(0, 100)
         plt.suptitle('NaN Breakdown vs Half-Width (JSD)', fontweight='bold')
         plt.tight_layout()
-        plt.show()
+        plt.savefig(os.path.join(args.output_dir, f'halfwidth_peak_categories_vs_width_JSD{suffix}.png'), dpi=200)
+        plt.close()
 
 
 if __name__ == '__main__':

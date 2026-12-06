@@ -31,7 +31,7 @@ Standalone: it imports nothing from the project. Model files are expected as
 
 Usage
 -----
-python loss_component_scale.py --split-npz data/split.npz --models-dir results/best_seed_models
+python loss_component_scale.py --split-npz data/split.npz --models-dir models/evaluated
 python loss_component_scale.py ... --losses EMD_SAM JSD_SAM --output-dir reports
 """
 import argparse

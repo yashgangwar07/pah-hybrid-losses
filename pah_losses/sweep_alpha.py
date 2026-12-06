@@ -19,7 +19,7 @@ rescores them directly.
 
 Usage
 -----
-python sweep_alpha.py --split-npz data/split.npz --models-dir results/sweep/models --output-dir results/reports
+python sweep_alpha.py --split-npz data/split.npz --models-dir models/sweep --output-dir results/reports
 python sweep_alpha.py ... --selection-metric jsd --selection-split val --alphas 0.3 0.5 0.7 --total-seeds 3
 """
 import argparse

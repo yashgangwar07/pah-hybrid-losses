@@ -1,6 +1,6 @@
 """
 Shared utilities for the PAH spectral-prediction loss-function study --
-training, best-seed evaluation, charge-stratified analysis, and the
+training, ensemble evaluation, charge-stratified analysis, and the
 half-width/tolerance sweeps all import from this one module, so constants
 and helpers (frequency axis, peak-matching, model loading, ...) can't drift
 apart the way they did when each stage had its own copy.
@@ -14,7 +14,7 @@ Two loss families used by train.py:
 Three model-directory conventions, by pipeline stage:
   - train.py's hyperparameter-sweep output: `{loss_type}_{a<alpha>}_{freq}_seed{N}.keras`
     (see model_filename/parse_model_filename) -- read by evaluate.py.
-  - best-alpha + best-seed, renamed:        `{loss}_{freq}_seed{N}.keras`
+  - evaluated models, at the adopted alpha:   `{loss}_{freq}_seed{N}.keras`
     (no alpha) -- read by evaluate_metrics.py / charge_analysis.py via load_ensemble_models.
   - raw EMD/JSD baseline sweep-phase (3 seeds required):
     `{loss}_Baseline_{freq}_seed{N}.keras` -- read by the sweep scripts via load_all_models.
@@ -61,10 +61,10 @@ LOSSES_TO_SWEEP = ['EMD', 'JSD']
 
 COLORS = {
     'EMD': '#377eb8', 'JSD': '#e41a1c',
-    'correct_absence': '#2ECC71', 'no_true_no_pred': '#2ECC71',
-    'missed_detection': '#E74C3C', 'true_only': '#E74C3C',
-    'hallucination': '#F39C12', 'pred_only': '#F39C12',
-    'both_have_peaks': '#3498DB', 'both': '#3498DB',
+    'correct_absence': '#009E73', 'no_true_no_pred': '#009E73',
+    'missed_detection': '#D55E00', 'true_only': '#D55E00',
+    'hallucination': '#E69F00', 'pred_only': '#E69F00',
+    'both_have_peaks': '#0072B2', 'both': '#0072B2',
 }
 PEAK_CATEGORIES = ['correct_absence', 'missed_detection', 'hallucination', 'both_have_peaks']
 NAN_CATEGORIES = ['no_true_no_pred', 'true_only', 'pred_only', 'both']

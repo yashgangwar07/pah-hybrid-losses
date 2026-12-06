@@ -9,7 +9,7 @@ group with 5 seeds are both handled correctly.
 
 Usage
 -----
-python evaluate.py --models-dir results/models --split-npz data/split.npz --output-dir results/reports
+python evaluate.py --models-dir models/sweep --split-npz data/split.npz --output-dir results/reports
 """
 import argparse
 import os

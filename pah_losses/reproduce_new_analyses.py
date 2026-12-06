@@ -1,12 +1,25 @@
-import sys
+"""
+Tables 5-7 and the minimal model of Section 3.3 from the released result tables.
+
+Needs only the tables in results/paper; no data or models.
+
+Usage
+-----
+python reproduce_new_analyses.py results/paper results/derived
+"""
+import argparse
 from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import stats
 from scipy.optimize import minimize_scalar, minimize
 
-DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
-OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("reproduced")
+_ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+_ap.add_argument("results_dir", nargs="?", default=".", help="folder holding the released result tables")
+_ap.add_argument("output_dir", nargs="?", default="reproduced", help="folder for the derived tables")
+_args = _ap.parse_args()
+DATA = Path(_args.results_dir)
+OUT = Path(_args.output_dir)
 OUT.mkdir(parents=True, exist_ok=True)
 N_TEST = 1515
 EMD_FAM = ["EMD", "EMD_SAM", "EMD_Cosine", "EMD_PeakPreservation", "EMD_Smoothness", "Sinkhorn_EMD"]

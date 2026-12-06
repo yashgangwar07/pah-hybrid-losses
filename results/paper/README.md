@@ -6,7 +6,7 @@ figures, the decomposition and the matched-control tests can be regenerated with
 
 | File | Contents | Used for |
 |---|---|---|
-| `global_low_high_metrics.csv` | whole-region EMD, JSD and Hellinger distance per loss and half, with standard errors | Section 3.1 |
+| `global_low_high_metrics.csv` | whole-region EMD and JSD per loss and half, with standard deviations and standard errors | Section 3.1 |
 | `uib_region_emd_raw.csv`, `uib_region_jsd_raw.csv` | UIB-window and whole-region error per loss and half, with standard errors | Figs 1 and 2 |
 | `real_conditional_F1.csv` | conditional F1 per loss and band | Fig. 3, Tables 2-5 |
 | `random_conditional_F1.csv` | conditional F1 after shuffling true and predicted spectra | Fig. 3 |
@@ -18,3 +18,14 @@ figures, the decomposition and the matched-control tests can be regenerated with
 Conditional F1 leaves out spectra where the band is absent from both the truth and the
 prediction. EMD values in `all_seed_results.csv` and `ensemble_results.csv` are sums over bins;
 all other files give means over bins.
+
+With the evaluated models, the scripts in `pah_losses/` regenerate these tables under the
+following names:
+
+| File here | Script | Its output |
+|---|---|---|
+| `global_low_high_metrics.csv`, `uib_region_emd_raw.csv`, `uib_region_jsd_raw.csv` | `evaluate_metrics.py` | `uib_region_metrics.csv` |
+| `real_conditional_F1.csv`, `random_conditional_F1.csv` | `evaluate_metrics.py` | `f1_results.csv` |
+| `nan_breakdown_all_losses.csv` | `evaluate_metrics.py` | `peak_categories.csv` |
+| `all_seed_results.csv`, `ensemble_results.csv` | `evaluate.py` (on the sweep models) | `per_seed_results.csv`, `ensemble_results.csv` |
+| `zero_high_detection_summary.csv` | `zero_high_check.py` | `detection_summary.csv` |

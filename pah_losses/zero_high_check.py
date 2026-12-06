@@ -22,7 +22,7 @@ This script reruns the paper's evaluation exactly (same functions, same
 spectra and on the subset whose high half is not empty, and prints whether
 each headline result holds on both. Inference only; nothing is trained.
 
-python zero_high_check.py --split-npz data/split.npz --models-dir results/best_seed_models --output-dir results/zero_high_check
+python zero_high_check.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/zero_high_check
 ================================================================================
 """
 
@@ -42,7 +42,7 @@ warnings.filterwarnings('ignore')
 
 
 SPLIT_NPZ = "data/split.npz"
-MODELS_DIR = "results/best_seed_models"
+MODELS_DIR = "models/evaluated"
 RESULTS_DIR = "results/zero_high_check"
 
 N_SEEDS = 3

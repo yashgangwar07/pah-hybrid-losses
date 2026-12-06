@@ -21,7 +21,7 @@ same deterministic carve-out from the training set that train.py makes.
 
 Usage
 -----
-python select_alpha_on_validation.py --split-npz data/split.npz --models-dir results/hyperparameter_sweep/models --output-dir results/reports
+python select_alpha_on_validation.py --split-npz data/split.npz --models-dir models/sweep --output-dir results/reports
 """
 import argparse
 import os

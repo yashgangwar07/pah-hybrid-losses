@@ -21,7 +21,7 @@ second stratification; uids are matched against uids_test in the split file.
 
 Usage
 -----
-python charge_breakdown.py --split-npz data/split.npz --models-dir results/best_seed_models --output-dir results/reports
+python charge_breakdown.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
 python charge_breakdown.py ... --groups-csv data/panh_flags.csv
 """
 import argparse

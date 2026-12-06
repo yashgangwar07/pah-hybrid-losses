@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Evaluate best-seed models: EMD/JSD (UIB-weighted + region), peak-matching F1
+Evaluate the three-seed ensembles: EMD/JSD (UIB-weighted + region), peak-matching F1
 (conditional and unconditional, real and shuffled-pairing baseline), and
 peak-presence categorization (correct_absence / missed_detection /
 hallucination / both_have_peaks) — all in one pass over the models.
@@ -9,7 +9,7 @@ Saves CSVs only; heatmaps are displayed (plt.show()), never written to disk.
 
 Usage
 -----
-python evaluate_metrics.py --split-npz data/split.npz --models-dir results/best_seed_models --output-dir results/reports
+python evaluate_metrics.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
 python evaluate_metrics.py --split-npz ... --models-dir ... --output-dir ... --losses EMD_SAM JSD_Cosine
 """
 import argparse

@@ -16,7 +16,7 @@ spectrum with its true and predicted band intensities.
 
 Usage
 -----
-python spectra_figure.py --split-npz data/split.npz --models-dir results/best_seed_models --output-dir results/figures
+python spectra_figure.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/figures
 python spectra_figure.py ... --band 11.2 --detected-by JSD --missed-by EMD --n-examples 6
 """
 import argparse

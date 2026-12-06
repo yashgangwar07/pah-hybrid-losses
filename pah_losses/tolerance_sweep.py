@@ -8,7 +8,7 @@ halfwidth_sweep.py which uses each band's real half-width). Tolerance factor
 is swept 0.3x-3.0x of each band's original tolerance.
 
 Tracks F1 and the 4-way NaN-reason breakdown at each tolerance step.
-Saves one CSV; figures are displayed only, never saved.
+Saves one CSV and the figures (PNG) to --output-dir.
 
 Peak detection can be switched to the normalization used by evaluate_metrics.py
 with --detection-normalization two_half_total, and the prominence ratio set
@@ -16,7 +16,7 @@ with --prominence-ratio; the defaults reproduce the original sweep.
 
 Usage
 -----
-python tolerance_sweep.py --split-npz data/split.npz --models-dir results/hyperparameter_sweep/models --output-dir results/reports
+python tolerance_sweep.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
 """
 import argparse
 import os
@@ -126,7 +126,7 @@ def main():
         orig_hw = UIB_WINDOWS_TOL[band]['half_width']
         for loss in losses_present:
             sub = df[(df['Band'] == band) & (df['Loss'] == loss)]
-            ax.plot(sub['Tolerance_cm'], sub['F1'], 'o-', label=loss, color=COLORS[loss], linewidth=1.8, markersize=5)
+            ax.plot(sub['Tolerance_cm'], sub['F1'], 'o-', label=loss, color=COLORS.get(loss), linewidth=1.8, markersize=5)
         ax.axvline(orig_tol, color='k', linestyle='--', alpha=0.5, linewidth=1.5, label='Original')
         ax.set_xlabel('Tolerance (cm$^{-1}$)')
         ax.set_ylabel('F1 Score')
@@ -136,7 +136,8 @@ def main():
         ax.set_ylim(0, 1)
     plt.suptitle('Tolerance Sweep: F1 vs Tolerance', fontweight='bold')
     plt.tight_layout()
-    plt.show()
+    plt.savefig(os.path.join(args.output_dir, f'tolerance_sweep_F1{suffix}.png'), dpi=200)
+    plt.close()
 
 
 if __name__ == '__main__':

@@ -56,7 +56,7 @@ The Zenodo record holds the 78 evaluated models: three seeds for each of the thi
 both halves of the spectrum, at the adopted alpha. Unpack it as
 
 ```
-models/best_seed/      {loss}_{freq}_seed{N}.keras
+models/evaluated/       {loss}_{freq}_seed{N}.keras
 ```
 
 where `freq` is `low` or `high`, e.g. `EMD_SAM_low_seed0.keras` or `JSD_high_seed2.keras`. The
@@ -74,7 +74,11 @@ python paper_figures/make_bars.py
 python paper_figures/make_heatmap.py
 python paper_figures/make_fig4.py
 python pah_losses/reproduce_new_analyses.py results/paper results/derived
+python pah_losses/synthetic_checks.py
 ```
+
+`synthetic_checks.py` reproduces the synthetic-spectrum and Sinkhorn checks at the end of
+Appendix D and needs neither the data nor the models.
 
 Everything else needs the split and the models:
 
@@ -94,13 +98,13 @@ Everything else needs the split and the models:
 
 ```
 python pah_losses/inspect_split.py          --split-npz data/split.npz --output-dir results/reports
-python pah_losses/evaluate_metrics.py       --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
-python pah_losses/zero_high_check.py        --split-npz data/split.npz --models-dir models/best_seed --output-dir results/zero_high_check
-python pah_losses/halfwidth_sweep.py        --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
-python pah_losses/tolerance_sweep.py        --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
-python pah_losses/charge_breakdown.py       --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
-python pah_losses/loss_component_scale.py   --split-npz data/split.npz --models-dir models/best_seed --output-dir results/reports
-python pah_losses/spectra_figure.py         --split-npz data/split.npz --models-dir models/best_seed --output-dir results/figures
+python pah_losses/evaluate_metrics.py       --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
+python pah_losses/zero_high_check.py        --split-npz data/split.npz --models-dir models/evaluated --output-dir results/zero_high_check
+python pah_losses/halfwidth_sweep.py        --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
+python pah_losses/tolerance_sweep.py        --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
+python pah_losses/charge_breakdown.py       --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
+python pah_losses/loss_component_scale.py   --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
+python pah_losses/spectra_figure.py         --split-npz data/split.npz --models-dir models/evaluated --output-dir results/figures
 ```
 
 `sweep_alpha.py`, `evaluate.py` and `select_alpha_on_validation.py` work on the sweep models, which you

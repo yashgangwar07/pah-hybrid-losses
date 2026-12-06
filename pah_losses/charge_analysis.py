@@ -7,7 +7,7 @@ Data-only: saves CSVs, no plots (not even displayed).
 
 Usage
 -----
-python charge_analysis.py --split-npz data/split.npz --models-dir results/best_seed_models --output-dir results/reports
+python charge_analysis.py --split-npz data/split.npz --models-dir models/evaluated --output-dir results/reports
 """
 import argparse
 import os
