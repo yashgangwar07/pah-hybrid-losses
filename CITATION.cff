@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and this software as below."
+title: "pah-hybrid-losses: code for hybrid loss functions in charge-aware PAH/PANH spectral prediction"
+authors:
+  - family-names: Gangwar
+    given-names: Yash
+    affiliation: "Indian Institute of Science Education and Research (IISER) Tirupati"
+license: MIT
+repository-code: "https://github.com/yashgangwar07/pah-hybrid-losses"
+version: 1.0.0
+keywords:
+  - polycyclic aromatic hydrocarbons
+  - infrared spectra
+  - machine learning
+  - loss functions
+  - astrochemistry

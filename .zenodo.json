@@ -1,0 +1,20 @@
+{
+  "title": "pah-hybrid-losses: code for hybrid loss functions in charge-aware PAH/PANH spectral prediction",
+  "upload_type": "software",
+  "description": "Code accompanying the paper 'Hybrid loss functions for charge-aware PAH/PANH spectral prediction: performance on the unidentified infrared bands'. It trains fully connected networks that predict PAH and PANH infrared spectra in five charge states from an ECFP fingerprint and a charge label, compares thirteen loss functions, and evaluates them on whole spectral regions, on the unidentified infrared band windows and by per-band detection. The trained models and the data split are archived in a separate dataset record.",
+  "creators": [
+    {
+      "name": "Gangwar, Yash",
+      "affiliation": "Indian Institute of Science Education and Research (IISER) Tirupati"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "polycyclic aromatic hydrocarbons",
+    "infrared spectra",
+    "machine learning",
+    "loss functions",
+    "astrochemistry",
+    "unidentified infrared bands"
+  ]
+}

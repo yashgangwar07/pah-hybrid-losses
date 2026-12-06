@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+venv/
+*.keras
+*.h5
+*.npz
+data/*
+!data/README.md
+results/*
+!results/paper/
+results/figures/
+models/
