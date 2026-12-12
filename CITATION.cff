@@ -6,8 +6,17 @@ authors:
     given-names: Yash
     affiliation: "Indian Institute of Science Education and Research (IISER) Tirupati"
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24886448
+    description: "Concept DOI of the code (all versions)"
+  - type: doi
+    value: 10.5281/zenodo.24889804
+    description: "Concept DOI of the trained models (all versions)"
 repository-code: "https://github.com/yashgangwar07/pah-hybrid-losses"
-version: 1.0.0
+version: 1.0.1
+date-released: "2026-12-12"
+doi: 10.5281/zenodo.24886448
 keywords:
   - polycyclic aromatic hydrocarbons
   - infrared spectra

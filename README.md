@@ -1,5 +1,8 @@
 # pah-hybrid-losses
 
+[![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886448.svg)](https://doi.org/10.5281/zenodo.24886448)
+[![Models DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889804.svg)](https://doi.org/10.5281/zenodo.24889804)
+
 Code for the paper **"Hybrid loss functions for charge-aware PAH/PANH spectral prediction:
 performance on the unidentified infrared bands"** (Y. Gangwar, submitted to *RAS Techniques and
 Instruments*).
@@ -49,11 +52,13 @@ needs RDKit (`pip install rdkit`) only when it is given a structure table.
 The data split is in this repository as `data/split.npz`. The trained models are archived on
 Zenodo:
 
-- Evaluated models: DOI to be added
-- This code: DOI to be added (created automatically for each GitHub release)
+- Evaluated models: [doi:10.5281/zenodo.24889804](https://doi.org/10.5281/zenodo.24889804)
+- This code: [doi:10.5281/zenodo.24886448](https://doi.org/10.5281/zenodo.24886448) (always
+  resolves to the latest release; each release also has its own version DOI)
 
-The Zenodo record holds the 78 evaluated models: three seeds for each of the thirteen losses and
-both halves of the spectrum, at the adopted alpha. Unpack it as
+The models record holds the 78 evaluated models: three seeds for each of the thirteen losses and
+both halves of the spectrum, at the adopted alpha. Download `models.zip` and unzip it in the
+repository root, so that the models sit in
 
 ```
 models/evaluated/       {loss}_{freq}_seed{N}.keras
@@ -132,8 +137,9 @@ python pah_losses/train.py --loss JSD_Baseline --seeds 0 1 2 --split-npz data/sp
 
 ## Citation
 
-Please cite the paper and this code; `CITATION.cff` holds the software citation, and GitHub's
-"Cite this repository" button formats it.
+Please cite the paper, this code (doi:10.5281/zenodo.24886448) and, if you use the trained
+models, the models record (doi:10.5281/zenodo.24889804). `CITATION.cff` holds the software
+citation, and GitHub's "Cite this repository" button formats it.
 
 ## Licence
 
