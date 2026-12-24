@@ -3,9 +3,9 @@
 [![Code DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24886448.svg)](https://doi.org/10.5281/zenodo.24886448)
 [![Models DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889804.svg)](https://doi.org/10.5281/zenodo.24889804)
 
-Code for the paper **"Hybrid loss functions for charge-aware PAH/PANH spectral prediction:
-performance on the unidentified infrared bands"** (Y. Gangwar, submitted to *RAS Techniques and
-Instruments*).
+Code for the paper **"Why networks trained with optimal transport lose spectral lines"** (Y. Gangwar).
+This page describes the paper's benchmark of thirteen loss functions (Sec. II). The tests that explain it
+(Secs. III to VI) are described in [transport/README.md](transport/README.md).
 
 A fully connected network predicts the infrared spectrum of a polycyclic aromatic hydrocarbon
 (PAH), or of its nitrogen-containing analogue (PANH), in one of five charge states, from a
@@ -28,8 +28,10 @@ and a fixed 0.5 for `JSD_EMD` and `Cosine_Smoothness`.
 
 ```
 pah_losses/        training, evaluation and analysis scripts; common.py holds every shared definition
-paper_figures/     scripts that draw Figs 1-4 of the paper
-results/paper/     the result tables behind the paper's figures and statistics
+paper_figures/     overview figures of the benchmark
+results/paper/     the result tables of the benchmark
+transport/         the tests that explain the benchmark, and every figure of the paper
+results/transport/ their numbers, learning curves and predictions
 data/              split.npz, the training, validation and test data (see data/README.md)
 ```
 
@@ -64,7 +66,10 @@ repository root, so that the models sit in
 models/evaluated/       {loss}_{freq}_seed{N}.keras
 ```
 
-where `freq` is `low` or `high`, e.g. `EMD_SAM_low_seed0.keras` or `JSD_high_seed2.keras`. The
+The record also holds `new_models.zip`, twelve of the networks of the study in `transport/`, and
+`network_outputs.zip`, the raw predictions of all of them. Each comes with its own README.
+
+In the names of the evaluated models, `freq` is `low` or `high`, e.g. `EMD_SAM_low_seed0.keras` or `JSD_high_seed2.keras`. The
 models of the alpha sweep are not archived; the whole-region metrics of every sweep run are in
 `results/paper/all_seed_results.csv` and `results/paper/ensemble_results.csv`, from which the alpha
 selection and the matched-control tests are computed. The sweep models are available from the
@@ -72,7 +77,7 @@ author on request.
 
 ## Reproducing the paper
 
-The figures and the statistics of Tables 5-7 need only the tables in `results/paper/`:
+The overview figures and the statistics of Tables V and S4 need only the tables in `results/paper/`:
 
 ```
 python paper_figures/make_bars.py
@@ -83,7 +88,7 @@ python pah_losses/synthetic_checks.py
 ```
 
 `synthetic_checks.py` reproduces the synthetic-spectrum and Sinkhorn checks at the end of
-Appendix D and needs neither the data nor the models.
+Sec. S5 of the Supplemental Material and needs neither the data nor the models.
 
 Everything else needs the split and the models:
 
@@ -95,9 +100,9 @@ Everything else needs the split and the models:
 | Whole-region metrics of sweep models | `evaluate.py` | per-seed and ensemble metrics |
 | UIB, band and detection metrics | `evaluate_metrics.py` | UIB-window error, per-band error, F1, hit/miss counts |
 | Hydrogen-free check | `zero_high_check.py` | detection and high-region metrics with and without hydrogen-free species |
-| Window and tolerance sweeps | `halfwidth_sweep.py`, `tolerance_sweep.py` | Appendix C |
+| Window and tolerance sweeps | `halfwidth_sweep.py`, `tolerance_sweep.py` | Supplemental Material, Sec. S2 |
 | Charge-resolved analysis | `charge_analysis.py`, `charge_breakdown.py` | detection and band ratios per charge state |
-| Gradient share of each term | `loss_component_scale.py` | Appendix D |
+| Gradient share of each term | `loss_component_scale.py` | Supplemental Material, Sec. S5 |
 | Alpha re-selection on validation data (needs sweep models) | `select_alpha_on_validation.py` | alpha chosen on validation vs test |
 | Example spectra | `spectra_figure.py` | figure and per-spectrum table |
 
@@ -120,6 +125,14 @@ scratch:
 python pah_losses/train.py --loss EMD_SAM --alpha 0.7 --seeds 0 1 2 --split-npz data/split.npz --models-dir models/sweep
 python pah_losses/train.py --loss JSD_Baseline --seeds 0 1 2 --split-npz data/split.npz --models-dir models/baselines
 ```
+
+## Why transport losses lose lines
+
+The folder `transport/` holds the main part of the paper. It asks why networks trained on the EMD miss narrow
+bands and finds that the optimum of the loss is not to blame: the EMD-optimal prediction, built from similar training
+molecules without a network, keeps the bands. The networks miss them because a transport loss teaches fine structure
+at a rate that falls as the inverse square of its wave number. `transport/README.md` explains the files and how to
+remake every number and figure.
 
 ## Conventions that matter for the numbers
 

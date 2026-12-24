@@ -1,5 +1,5 @@
 """
-Tables 5-7 and the minimal model of Section 3.3 from the released result tables.
+Tables S4 and V, band-level tests, and the minimal model of Appendix B from the released result tables.
 
 Needs only the tables in results/paper; no data or models.
 
@@ -254,14 +254,14 @@ def main():
     crossings, positional = minimal_model()
     print(f"F1_cond = D x Q, max reconstruction error: {err:.1e}")
     print(f"Loss x low-band cells with misses > hallucinations: {fn_gt_fp} of 65")
-    print("\nTable 5 summary\n", summary.round(3).to_string())
-    print("\nTable 6\n", per_loss.to_string())
-    print("\nTable 6, matched control (X_Smoothness at the same alpha)\n", matched.to_string())
-    print("\nTable 7(b), band level against the matched control, Holm over 24 tests\n",
+    print("\nTable S4 summary\n", summary.round(3).to_string())
+    print("\nTable V\n", per_loss.to_string())
+    print("\nTable V, matched control (X_Smoothness at the same alpha)\n", matched.to_string())
+    print("\nBand level against the matched control, Holm over 24 tests (errors over molecules only)\n",
           mband.pivot(index="loss", columns="band", values="z").round(1).to_string())
     print("Surviving Holm:", mband[mband.holm_24 < 0.05][["loss", "band"]].values.tolist())
     print(f"JSD_Smoothness vs JSD, largest band-level |z|: {jsd_rescale:.2f}")
-    print("\nTable 7 effects surviving Holm (48 tests)\n",
+    print("\nBand-level effects surviving Holm (48 tests)\n",
           hyb[hyb.holm_48 < 0.05][["loss", "band", "z", "holm_48"]].round(4).to_string(index=False))
     print("\n3.3 um vs baseline JSD, Holm over 72 tests\n",
           vs_jsd[(vs_jsd.band == 3.3) & (vs_jsd.holm_72 < 0.05)][["loss", "z", "holm_72"]].round(4).to_string(index=False))

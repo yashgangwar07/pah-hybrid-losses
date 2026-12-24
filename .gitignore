@@ -11,5 +11,6 @@ data/*
 !data/split.npz
 results/*
 !results/paper/
+!results/transport/
 results/figures/
 models/

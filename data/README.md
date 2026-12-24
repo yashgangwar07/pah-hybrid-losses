@@ -22,5 +22,5 @@ harmonic line list was binned into 11.81 cm^-1 bins (bin width from Knuth's rule
 halves either side of 1966.37 cm^-1 were each normalized to unit sum. The input is a 2048-bit
 ECFP of radius 11, computed with RDKit from the species' structure, followed by the 4-bit charge
 code. Species were assigned to the three sets with scikit-learn's `GroupShuffleSplit`, grouped by
-canonical SMILES, so that all charge states of one molecule share a set. Section 2.1 of the
+canonical SMILES, so that all charge states of one molecule share a set. Appendix A of the
 paper gives the dataset's composition.

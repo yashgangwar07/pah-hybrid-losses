@@ -1,7 +1,7 @@
 {
-  "title": "pah-hybrid-losses: code for hybrid loss functions in charge-aware PAH/PANH spectral prediction",
+  "title": "pah-hybrid-losses: code for the paper 'Why networks trained with optimal transport lose spectral lines'",
   "upload_type": "software",
-  "description": "Code accompanying the paper 'Hybrid loss functions for charge-aware PAH/PANH spectral prediction: performance on the unidentified infrared bands'. It trains fully connected networks that predict PAH and PANH infrared spectra in five charge states from an ECFP fingerprint and a charge label, compares thirteen loss functions, and evaluates them on whole spectral regions, on the unidentified infrared band windows and by per-band detection. The data split is included in the repository; the trained models are archived in a separate dataset record (doi:10.5281/zenodo.24889804).",
+  "description": "Code accompanying the paper 'Why networks trained with optimal transport lose spectral lines'. It trains fully connected networks that predict the infrared spectra of polycyclic aromatic hydrocarbons in five charge states, compares thirteen loss functions band by band, and tests why networks trained on a transport loss lose narrow lines: loss-optimal predictions without a network, an exactly solvable kernel model, learning curves of every output mode, and phonon densities of states with fully connected and graph networks. The data split and the results are included in the repository; the trained models of the benchmark are archived in a separate dataset record (doi:10.5281/zenodo.24889804).",
   "creators": [
     {
       "name": "Gangwar, Yash",
@@ -14,6 +14,7 @@
     "infrared spectra",
     "machine learning",
     "loss functions",
+    "optimal transport",
     "astrochemistry",
     "unidentified infrared bands"
   ],

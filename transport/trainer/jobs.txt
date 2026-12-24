@@ -1,0 +1,93 @@
+data=inputs/low.bin out=runs/P_emd_s0 loss=emd seed=0 snap=1,2,4,8,16,32,64,128,250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s1 loss=emd seed=1 snap=1,2,4,8,16,32,64,128,250 bf16=1
+data=inputs/low.bin out=runs/P_jsd_s0 loss=jsd seed=0 snap=1,2,4,8,16,32,64,128,250 bf16=1
+data=inputs/low.bin out=runs/M_cdfp2_s0 scale=20 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=cdfp q=2 bf16=1
+data=inputs/low.bin out=runs/M_cdfp2_s1 scale=20 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=cdfp q=2 bf16=1
+data=inputs/low.bin out=runs/M_cdfp2_s2 scale=20 l2scale=0 seed=2 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=cdfp q=2 bf16=1
+data=inputs/low.bin out=runs/M_emd_s0 scale=1 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=emd bf16=1
+data=inputs/low.bin out=runs/M_emd_s1 scale=1 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=emd bf16=1
+data=inputs/low.bin out=runs/M_emd_s2 scale=1 l2scale=0 seed=2 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=emd bf16=1
+data=inputs/low.bin out=runs/M_jsd_s0 scale=100 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=jsd bf16=1
+data=inputs/low.bin out=runs/M_jsd_s1 scale=100 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=jsd bf16=1
+data=inputs/low.bin out=runs/M_kl_s0 scale=50 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=kl bf16=1
+data=inputs/low.bin out=runs/M_kl_s1 scale=50 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=kl bf16=1
+data=inputs/low.bin out=runs/M_mse_s0 scale=5000 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=mse bf16=1
+data=inputs/low.bin out=runs/M_mse_s1 scale=5000 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=mse bf16=1
+data=inputs/low.bin out=runs/M_mse_s2 scale=5000 l2scale=0 seed=2 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=mse bf16=1
+data=inputs/low.bin out=runs/M_sob05_s0 scale=300 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=sob q=0.5 bf16=1
+data=inputs/low.bin out=runs/M_tv_s0 scale=100 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=tv bf16=1
+data=inputs/low.bin out=runs/M_tv_s1 scale=100 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=tv bf16=1
+data=inputs/low.bin out=runs/M_tv_s2 scale=100 l2scale=0 seed=2 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=tv bf16=1
+data=inputs/low.bin out=runs/M_w2_s0 scale=0.05 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=w2 bf16=1
+data=inputs/low.bin out=runs/H_cdfp2_s0 scale=20 l2scale=0 lr=0.0001 seed=42 epochs=250 patience=250 snap=1,2,4,8,16,32,64,128,250 loss=cdfp q=2 bf16=1
+data=inputs/low.bin out=runs/H_emd_s0 scale=1 l2scale=0 lr=0.0001 seed=42 epochs=250 patience=250 snap=1,2,4,8,16,32,64,128,250 loss=emd bf16=1
+data=inputs/low.bin out=runs/H_tv_s0 scale=100 l2scale=0 lr=0.0001 seed=42 epochs=250 patience=250 snap=1,2,4,8,16,32,64,128,250 loss=tv bf16=1
+data=inputs/low.bin out=runs/B_k100_s0 loss=cdfp q=2 loss2=mse mix=0.99009901 scale=306.835 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/B_k10_s0 loss=cdfp q=2 loss2=mse mix=0.90909091 scale=165.0 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/B_k30_s0 loss=cdfp q=2 loss2=mse mix=0.96774194 scale=248.0 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/B_k3_s0 loss=cdfp q=2 loss2=mse mix=0.75000000 scale=86.486 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/T_k10_s0 loss=emd loss2=tv mix=0.90909091 scale=7.914 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/T_k30_s0 loss=emd loss2=tv mix=0.96774194 scale=9.145 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/T_k30_s1 loss=emd loss2=tv mix=0.96774194 scale=9.145 l2scale=0 seed=1 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/T_k3_s0 loss=emd loss2=tv mix=0.75000000 scale=5.797 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/S_tv_emd_s0 loss=emd scale=1 loss2=tv scale2=100 switch=175 l2scale=0 seed=0 epochs=250 patience=250 snap=175,1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 bf16=1
+data=inputs/low.bin out=runs/S2_tv_emd_s0 loss=emd scale=1 loss2=tv scale2=100 switch=250 l2scale=0 seed=0 epochs=500 patience=500 snap=250,251,253,257,265,282,314,378,500 bf16=1
+data=inputs/low.bin out=runs/S2_tv_emd_s1 loss=emd scale=1 loss2=tv scale2=100 switch=250 l2scale=0 seed=1 epochs=500 patience=500 snap=250,251,253,257,265,282,314,378,500 bf16=1
+data=inputs/high.bin out=runs/U_cdfp2_s0 scale=20 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=cdfp q=2 bf16=1
+data=inputs/high.bin out=runs/U_emd_s0 scale=1 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=emd bf16=1
+data=inputs/high.bin out=runs/U_mse_s0 scale=5000 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=mse bf16=1
+data=inputs/high.bin out=runs/U_tv_s0 scale=100 l2scale=0 seed=0 epochs=250 patience=250 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,250 loss=tv bf16=1
+data=inputs/phonon.bin out=runs/X_cdfp2_s0 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=10 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=cdfp q=2 bf16=1
+data=inputs/phonon.bin out=runs/X_cdfp2_s1 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=10 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=cdfp q=2 bf16=1
+data=inputs/phonon.bin out=runs/X_cdfp2_s2 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=10 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=cdfp q=2 bf16=1
+data=inputs/phonon.bin out=runs/X_emd_s0 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/X_emd_s1 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/X_emd_s2 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/X_jsd_s0 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=100 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=jsd bf16=1
+data=inputs/phonon.bin out=runs/X_jsd_s1 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=100 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=jsd bf16=1
+data=inputs/phonon.bin out=runs/X_jsd_s2 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=100 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=jsd bf16=1
+data=inputs/phonon.bin out=runs/X_mse_s0 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=1000 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=mse bf16=1
+data=inputs/phonon.bin out=runs/X_mse_s1 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=1000 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=mse bf16=1
+data=inputs/phonon.bin out=runs/X_mse_s2 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=1000 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=mse bf16=1
+data=inputs/phonon.bin out=runs/X_sob05_s0 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=30 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=sob q=0.5 bf16=1
+data=inputs/phonon.bin out=runs/X_sob05_s1 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=30 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=sob q=0.5 bf16=1
+data=inputs/phonon.bin out=runs/X_sob05_s2 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=30 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=sob q=0.5 bf16=1
+data=inputs/phonon.bin out=runs/X_tv_s0 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=50 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=tv bf16=1
+data=inputs/phonon.bin out=runs/X_tv_s1 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=50 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=tv bf16=1
+data=inputs/phonon.bin out=runs/X_tv_s2 hid=1024,512,256 lr=0.0001 batch=64 epochs=512 patience=512 drop=0.1 scale=50 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=tv bf16=1
+data=inputs/phonon.bin out=runs/L_emd_1em2_s0 hid=1024,512,256 lr=1e-2 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_1em2_s1 hid=1024,512,256 lr=1e-2 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_1em2_s2 hid=1024,512,256 lr=1e-2 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_1em3_s0 hid=1024,512,256 lr=1e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_1em3_s1 hid=1024,512,256 lr=1e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_1em3_s2 hid=1024,512,256 lr=1e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_3em3_s0 hid=1024,512,256 lr=3e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_emd_3em4_s0 hid=1024,512,256 lr=3e-4 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=emd bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em2_s0 hid=1024,512,256 lr=1e-2 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em2_s1 hid=1024,512,256 lr=1e-2 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em2_s2 hid=1024,512,256 lr=1e-2 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em3_s0 hid=1024,512,256 lr=1e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em3_s1 hid=1024,512,256 lr=1e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=1 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em3_s2 hid=1024,512,256 lr=1e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=2 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_1em4_s0 hid=1024,512,256 lr=1e-4 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_3em3_s0 hid=1024,512,256 lr=3e-3 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/phonon.bin out=runs/L_kl_3em4_s0 hid=1024,512,256 lr=3e-4 batch=64 epochs=512 patience=512 drop=0.1 scale=1 seed=0 snap=1,2,3,4,6,8,11,16,23,32,45,64,91,128,181,256,362,512 loss=kl bf16=1
+data=inputs/low.bin out=runs/P_emd_s2 loss=emd seed=2 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_jsd_s1 loss=jsd seed=1 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q3_emd_s0 loss=emd seed=0 l2scale=3.3333 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q3_emd_s1 loss=emd seed=1 l2scale=3.3333 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q3_emd_s2 loss=emd seed=2 l2scale=3.3333 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q3_jsd_s0 loss=jsd seed=0 l2scale=3.3333 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q3_jsd_s1 loss=jsd seed=1 l2scale=3.3333 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q10_emd_s0 loss=emd seed=0 l2scale=10 snap=250 bf16=1
+data=inputs/low.bin out=runs/Q10_jsd_s0 loss=jsd seed=0 l2scale=10 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s3 loss=emd seed=3 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s4 loss=emd seed=4 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s5 loss=emd seed=5 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s6 loss=emd seed=6 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s7 loss=emd seed=7 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_emd_s8 loss=emd seed=8 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_jsd_s2 loss=jsd seed=2 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_jsd_s3 loss=jsd seed=3 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_jsd_s4 loss=jsd seed=4 snap=250 bf16=1
+data=inputs/low.bin out=runs/P_jsd_s5 loss=jsd seed=5 snap=250 bf16=1

@@ -11,7 +11,7 @@ directory and run. Prints, and optionally writes as CSVs:
   the number of bins in each frequency half and a check that every target
   spectrum sums to one over each half;
   the fraction of spectra with no detectable peak in each UIB band, which is
-  the "empty fraction" column of the paper's Table 2;
+  the share of test spectra in which a band is empty;
   a check that no molecule has its charge states split across train, validation
   and test, when the file carries uid arrays.
 

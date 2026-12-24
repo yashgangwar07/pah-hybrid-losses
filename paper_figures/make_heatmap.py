@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-ap = argparse.ArgumentParser(description="Fig. 3: conditional F1 for every loss and band, with the random baseline.")
+ap = argparse.ArgumentParser(description="Conditional F1 for every loss and band, with the random baseline.")
 ap.add_argument("--results-dir", default="results/paper")
 ap.add_argument("--output-dir", default="results/figures")
 args = ap.parse_args()

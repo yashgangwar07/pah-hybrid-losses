@@ -1,6 +1,6 @@
 """
 Behaviour of the individual loss terms and of the Sinkhorn implementation on
-synthetic spectra (last two paragraphs of Appendix D).
+synthetic spectra (last two paragraphs of Sec. S5 of the Supplemental Material).
 
 1. Synthetic multi-peak spectra: per-spectrum gradient norms of each term with
    respect to the prediction, projected onto the unit-sum constraint, and the

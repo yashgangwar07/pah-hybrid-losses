@@ -86,7 +86,7 @@ b.set_ylabel("optimal predicted mass")
 b.set_title("(b) Uncertain position", loc="left", fontsize=8.5)
 b.grid(axis="y", color="#e6e6e6", lw=0.8); b.set_axisbelow(True)
 
-ap = argparse.ArgumentParser(description="Fig. 4: optimal predictions of the minimal model under EMD, JSD and cosine losses.")
+ap = argparse.ArgumentParser(description="Optimal predictions of the minimal model under EMD, JSD and cosine losses.")
 ap.add_argument("--output-dir", default="results/figures")
 args = ap.parse_args()
 os.makedirs(args.output_dir, exist_ok=True)
