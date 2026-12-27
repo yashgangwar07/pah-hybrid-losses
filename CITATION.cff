@@ -14,8 +14,8 @@ identifiers:
     value: 10.5281/zenodo.24889804
     description: "Concept DOI of the trained models (all versions)"
 repository-code: "https://github.com/yashgangwar07/pah-hybrid-losses"
-version: 1.1.0
-date-released: "2026-12-24"
+version: 1.1.1
+date-released: "2026-12-27"
 doi: 10.5281/zenodo.24886448
 keywords:
   - polycyclic aromatic hydrocarbons

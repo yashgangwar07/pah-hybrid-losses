@@ -25,6 +25,7 @@ output wave number `k` at a rate proportional to `1/k^2`, so a trained network s
 | `benchmark.py` | summarizes the thirteen-loss benchmark from `../results/paper` for Fig. 1 and Table IV |
 | `penalty.py` | effect of the weight penalty, of averaging networks, and of retraining (Table II) |
 | `charge_ratio.py` | the ionized share of a PAH population read from a band ratio with predicted libraries |
+| `threshold_check.py` | how the band counts of single networks depend on the detection threshold (Sec. II C) |
 | `collect.py` | condenses the trainer's raw output into `../results/transport` |
 | `make_results.py`, `phonon.py` | compute every number and table |
 | `make_figures.py` | draws the figures |
